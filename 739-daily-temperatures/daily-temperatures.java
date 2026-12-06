@@ -1,42 +1,42 @@
-// import java.util.ArrayDeque;
-// import java.util.Deque;
-// class Solution {
-//     public int[] dailyTemperatures(int[] temperatures) {
-//         int n = temperatures.length;
-//         int[] answer = new int[n];
-//         Deque<Integer> s = new ArrayDeque<>();
-
-//         for (int i = 0; i < n; i++) {
-//             while (!s.isEmpty() && temperatures[i] > temperatures[s.peek()]) {
-//                 int p = s.pop();
-//                 answer[p] = i - p;
-//             }
-//             s.push(i);
-//         }
-//         return answer;
-//     }
-// }
-
-
-
+import java.util.ArrayDeque;
+import java.util.Deque;
 class Solution {
     public int[] dailyTemperatures(int[] temperatures) {
         int n = temperatures.length;
         int[] answer = new int[n];
-        int[] stack = new int[n];
-        int top = -1;
+        Deque<Integer> s = new ArrayDeque<>();
 
         for (int i = 0; i < n; i++) {
-            while (top >= 0 && temperatures[i] > temperatures[stack[top]]) {
-                int idx = stack[top--];
-                answer[idx] = i - idx;
+            while (!s.isEmpty() && temperatures[i] > temperatures[s.peek()]) {
+                int p = s.pop();
+                answer[p] = i - p;
             }
-            stack[++top] = i;
+            s.push(i);
         }
-
         return answer;
     }
 }
+
+
+
+// class Solution {
+//     public int[] dailyTemperatures(int[] temperatures) {
+//         int n = temperatures.length;
+//         int[] answer = new int[n];
+//         int[] stack = new int[n];
+//         int top = -1;
+
+//         for (int i = 0; i < n; i++) {
+//             while (top >= 0 && temperatures[i] > temperatures[stack[top]]) {
+//                 int idx = stack[top--];
+//                 answer[idx] = i - idx;
+//             }
+//             stack[++top] = i;
+//         }
+
+//         return answer;
+//     }
+// }
 
 
 
