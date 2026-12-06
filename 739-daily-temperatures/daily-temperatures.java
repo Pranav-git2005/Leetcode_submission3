@@ -19,48 +19,45 @@
 
 
 
-// class Solution {
-//     public int[] dailyTemperatures(int[] temperatures) {
-//         int n = temperatures.length;
-//         int[] answer = new int[n];
-//         int[] stack = new int[n];
-//         int top = -1;
-
-//         for (int i = 0; i < n; i++) {
-//             while (top >= 0 && temperatures[i] > temperatures[stack[top]]) {
-//                 int idx = stack[top--];
-//                 answer[idx] = i - idx;
-//             }
-//             stack[++top] = i;
-//         }
-
-//         return answer;
-//     }
-// }
-
-
-
-
 class Solution {
     public int[] dailyTemperatures(int[] temperatures) {
         int n = temperatures.length;
         int[] answer = new int[n];
-        int hottest = 0;
-        for (int i = n - 1; i >= 0; i--) {
-            int currentTemp = temperatures[i];
-            
-            if (currentTemp >= hottest) {
-                hottest = currentTemp;
-                continue;
-            }
+        int[] stack = new int[n];
+        int top = -1;
 
-            int days = 1;
-            while (temperatures[i + days] <= currentTemp) {
-                days += answer[i + days];
+        for (int i = 0; i < n; i++) {
+            while (top >= 0 && temperatures[i] > temperatures[stack[top]]) {
+                int idx = stack[top--];
+                answer[idx] = i - idx;
             }
-            answer[i] = days;
+            stack[++top] = i;
         }
 
         return answer;
     }
 }
+
+
+
+
+// class Solution {
+//     public int[] dailyTemperatures(int[] temperatures) {
+//         int n = temperatures.length;
+//         int[] answer = new int[n];
+//         int hottest = 0;
+//         for (int i = n - 1; i >= 0; i--) {
+//             int currentTemp = temperatures[i];
+//             if (currentTemp >= hottest) {
+//                 hottest = currentTemp;
+//                 continue;
+//             }
+//             int days = 1;
+//             while (temperatures[i + days] <= currentTemp) {
+//                 days += answer[i + days];
+//             }
+//             answer[i] = days;
+//         }
+//         return answer;
+//     }
+// }
